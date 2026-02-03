@@ -1,0 +1,17 @@
+# Dependencies
+node_modules
+
+# Build & cache
+.next
+out
+build
+.turbo
+
+# Lock files
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Generated
+next-env.d.ts
+*.min.js
