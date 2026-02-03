@@ -17,17 +17,33 @@ Les feature branches se créent à partir de `develop` et sont mergées dans `de
 
 ## Scripts
 
-| Commande               | Description                 |
-| ---------------------- | --------------------------- |
-| `npm run dev`          | Serveur de développement    |
-| `npm run build`        | Build de production         |
-| `npm run start`        | Démarrer en production      |
-| `npm run lint`         | Lancer ESLint               |
-| `npm run lint:fix`     | ESLint + corrections auto   |
-| `npm run format`       | Formater le code (Prettier) |
-| `npm run format:check` | Vérifier le format (CI)     |
+| Commande               | Description                               |
+| ---------------------- | ----------------------------------------- |
+| `npm run dev`          | Serveur de développement                  |
+| `npm run build`        | Build de production                       |
+| `npm run start`        | Démarrer en production                    |
+| `npm run lint`         | Lancer ESLint                             |
+| `npm run lint:fix`     | ESLint + corrections auto                 |
+| `npm run format`       | Formater le code (Prettier)               |
+| `npm run format:check` | Vérifier le format (CI)                   |
+| `npm run db:migrate`   | Créer les tables Better-Auth (PostgreSQL) |
 
 Un hook **pre-commit** (Husky) exécute `lint` et `format:check` avant chaque commit.
+
+## Authentification (Better-Auth)
+
+- **Inscription / Connexion** : email + mot de passe (Better-Auth).
+- **Pages** : `/login`, `/signup`, `/dashboard` (protégée).
+- **Protection** : les routes sous `/dashboard` vérifient la session côté serveur (`requireSession()` dans le layout) et redirigent vers `/login` si non connecté.
+
+### Configuration
+
+1. Copier `.env.example` vers `.env`.
+2. Renseigner `BETTER_AUTH_SECRET` (ex. `npx @better-auth/cli secret`).
+3. Renseigner `DATABASE_URL` (PostgreSQL, ex. Supabase).
+4. Lancer les migrations : `npm run db:migrate`.
+
+Sans `DATABASE_URL`, l’inscription et la connexion ne fonctionneront pas.
 
 ## Getting Started
 
